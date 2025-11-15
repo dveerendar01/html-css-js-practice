@@ -1,0 +1,18 @@
+/* To add a random paragraph in html, use (lorem) 
+    ex: lorem100/50..etc ,--> it adds 100/50..etc sentances forms a para. */
+/* p {
+    background-color: blue;
+    color: white;
+} OR
+div > P {
+    background-color: blue;
+    color: white;
+} OR
+div P {
+    background-color: blue;
+    color: white;
+} , all are same. */
+/* For nth child:
+    div p:nth-of-type(n) {
+    code;
+}*/

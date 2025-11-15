@@ -1,0 +1,32 @@
+.container {
+    background-color: rgb(144, 98, 93);
+    width: 98vw;
+    height: 97vh;
+    position: relative;
+}
+.box {
+    background-color: rgb(24, 178, 229);
+    width:121px;
+    height: 121px;
+    border-radius: 70px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    animation: animatex 3s linear infinite, animatey 1s ease-out infinite alternate;
+}
+@keyframes animatey {
+    from {
+        bottom: 0;
+    }
+    to {
+        bottom: 100%;
+    }
+}
+@keyframes animatex {
+    from {
+        left: 0;
+    }
+    to {
+        left: 100%;
+    }
+}

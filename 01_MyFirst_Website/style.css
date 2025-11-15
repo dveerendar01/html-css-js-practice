@@ -1,0 +1,29 @@
+body {
+    background-color:white;
+    color:black;
+}
+/* HTML:(Hypertext Markup Language).
+    CSS:(Cascading Stylesheets). */
+/* sizing --> px, rem, em, vh, vw, % and move; */
+/* box-shadow --> h-offset, v-offset, blur, spread, color, insert; */
+/* padding: top px, left px, bottom px, right px;  */
+/*  Media query:
+    @media not/only mediatype and(expression) {
+    {
+    code;
+    }
+} 
+EX1: @media only screen and(orientation:rotate) {
+    body {
+    background-color: yellow;
+    }
+}
+EX2: @media only screen and(max-width:455px) {
+    body {
+    background-color: blue;
+    }
+}.  */
+/* <div>
+    content: var(--color);
+    </div> */
+/* To Formate Document in HTML and CSS press: (Shift + Alt + F) */

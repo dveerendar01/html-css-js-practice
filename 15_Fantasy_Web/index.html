@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dream11 Fantasy Stats - Live Cricket Statistics</title>
+    <meta name="description" content="Get live cricket statistics, player performance data, and fantasy insights for Dream11">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #00e5ff, #00b3cc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #00e5ff;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        nav a:hover::before {
+            left: 100%;
+        }
+
+        nav a:hover {
+            background: rgba(0, 229, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        main {
+            padding: 2rem 0;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            color: white;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+        }
+
+        /* Match Cards */
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .matches-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .match-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .match-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .match-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .teams {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .vs {
+            color: #667eea;
+            margin: 0 0.5rem;
+        }
+
+        .match-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-live {
+            background: #ff4444;
+            color: white;
+            animation: pulse 2s infinite;
+        }
+
+        .status-upcoming {
+            background: #ffaa00;
+            color: white;
+        }
+
+        .status-completed {
+            background: #44ff44;
+            color: white;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .match-details {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+        }
+
+        .match-details p {
+            margin: 0.5rem 0;
+            color: #555;
+        }
+
+        .match-details strong {
+            color: #667eea;
+        }
+
+        .view-details-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        .view-details-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Fantasy Tips Section */
+        .fantasy-tips {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 2rem;
+            margin: 3rem 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .fantasy-tips h2 {
+            color: #667eea;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .tip-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .tip-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 3rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .matches-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                justify-content: center;
+            }
+        }
+
+        /* Loading Animation */
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: white;
+        }
+
+        .loading::after {
+            content: '';
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid #ffffff;
+            border-radius: 50%;
+            border-top-color: #00e5ff;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Dream11 Fantasy Stats</div>
+                <nav>
+                    <a href="#home">Home</a>
+                    <a href="#matches">Live Matches</a>
+                    <a href="#players">Players</a>
+                    <a href="#teams">Teams</a>
+                    <a href="#tips">Fantasy Tips</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <section class="hero">
+                <h1>Dream11 Fantasy Cricket</h1>
+                <p>Get live cricket statistics, player performance data, and expert fantasy insights to build winning teams</p>
+            </section>
+
+            <section class="stats-overview">
+                <div class="stat-card">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label">Live Matches</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Players Tracked</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Accuracy Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">24/7</div>
+                    <div class="stat-label">Live Updates</div>
+                </div>
+            </section>
+
+            <section id="matches">
+                <h2 class="section-title">🏏 Live & Upcoming Matches</h2>
+                <div class="matches-grid" id="liveMatches">
+                    <div class="loading">Loading matches...</div>
+                </div>
+            </section>
+
+            <section class="fantasy-tips">
+                <h2>🎯 Fantasy Tips & Strategies</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <h3>Captain Selection</h3>
+                        <p>Choose players with consistent recent form and favorable matchups for captain/vice-captain roles</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>Pitch Analysis</h3>
+                        <p>Study pitch conditions, weather, and venue statistics to make informed player selections</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>Team Balance</h3>
+                        <p>Maintain a balanced team composition with reliable performers and potential game-changers</p>
+                    </div>
+                    <div class="tip-card">
+                        <h3>Recent Form</h3>
+                        <p>Prioritize players in good recent form over big names having a rough patch</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Dream11 Fantasy Stats. All rights reserved. | Live Cricket Statistics & Fantasy Insights</p>
+        </div>
+    </footer>
+
+    <script>
+        // Sample match data with comprehensive fantasy information
+        const matchesData = [
+            {
+                id: 1,
+                team1: "IND",
+                team2: "PAK",
+                team1Full: "India",
+                team2Full: "Pakistan",
+                status: "LIVE",
+                format: "T20I",
+                venue: "Narendra Modi Stadium, Ahmedabad",
+                date: "2025-07-11",
+                time: "19:30",
+                weather: "Sunny, 32°C",
+                pitchReport: "Batting-friendly, good for chasing",
+                tossWon: "India",
+                tossDecision: "Elected to bat first",
+                currentScore: "IND 145/4 (16.2 overs)",
+                targetScore: null,
+                groundStats: {
+                    avg1stInningsScore: 170,
+                    avg2ndInningsScore: 158,
+                    battingFirstWinPercent: 55,
+                    chasingWinPercent: 45
+                },
+                keyPlayers: {
+                    team1: ["Virat Kohli", "Rohit Sharma", "Jasprit Bumrah"],
+                    team2: ["Babar Azam", "Mohammad Rizwan", "Shaheen Afridi"]
+                },
+                recentForm: {
+                    team1: "W-W-L-W-W",
+                    team2: "L-W-W-L-W"
+                },
+                headToHead: {
+                    team1Wins: 8,
+                    team2Wins: 6,
+                    draws: 1
+                }
+            },
+            {
+                id: 2,
+                team1: "AUS",
+                team2: "ENG",
+                team1Full: "Australia",
+                team2Full: "England",
+                status: "UPCOMING",
+                format: "ODI",
+                venue: "Melbourne Cricket Ground, Melbourne",
+                date: "2025-07-12",
+                time: "14:30",
+                weather: "Cloudy, 18°C",
+                pitchReport: "Good for pace bowlers, batting gets easier",
+                tossWon: null,
+                tossDecision: null,
+                currentScore: null,
+                targetScore: null,
+                groundStats: {
+                    avg1stInningsScore: 285,
+                    avg2ndInningsScore: 275,
+                    battingFirstWinPercent: 62,
+                    chasingWinPercent: 38
+                },
+                keyPlayers: {
+                    team1: ["Steve Smith", "David Warner", "Pat Cummins"],
+                    team2: ["Joe Root", "Ben Stokes", "Jofra Archer"]
+                },
+                recentForm: {
+                    team1: "W-L-W-W-L",
+                    team2: "W-W-W-L-W"
+                },
+                headToHead: {
+                    team1Wins: 89,
+                    team2Wins: 67,
+                    draws: 2
+                }
+            },
+            {
+                id: 3,
+                team1: "SA",
+                team2: "NZ",
+                team1Full: "South Africa",
+                team2Full: "New Zealand",
+                status: "COMPLETED",
+                format: "Test",
+                venue: "Newlands, Cape Town",
+                date: "2025-07-10",
+                time: "10:00",
+                weather: "Partly cloudy, 22°C",
+                pitchReport: "Good for batting, some assistance for spinners",
+                tossWon: "South Africa",
+                tossDecision: "Elected to bat first",
+                currentScore: "Match completed",
+                targetScore: null,
+                result: "South Africa won by 7 wickets",
+                groundStats: {
+                    avg1stInningsScore: 320,
+                    avg2ndInningsScore: 280,
+                    battingFirstWinPercent: 58,
+                    chasingWinPercent: 42
+                },
+                keyPlayers: {
+                    team1: ["Quinton de Kock", "Kagiso Rabada", "Aiden Markram"],
+                    team2: ["Kane Williamson", "Trent Boult", "Ross Taylor"]
+                },
+                recentForm: {
+                    team1: "W-W-L-W-L",
+                    team2: "L-W-W-W-L"
+                },
+                headToHead: {
+                    team1Wins: 26,
+                    team2Wins: 7,
+                    draws: 11
+                }
+            },
+            {
+                id: 4,
+                team1: "WI",
+                team2: "SL",
+                team1Full: "West Indies",
+                team2Full: "Sri Lanka",
+                status: "LIVE",
+                format: "T20I",
+                venue: "Kensington Oval, Bridgetown",
+                date: "2025-07-11",
+                time: "23:00",
+                weather: "Warm, 28°C",
+                pitchReport: "Slow pitch, good for spinners",
+                tossWon: "Sri Lanka",
+                tossDecision: "Elected to bowl first",
+                currentScore: "WI 89/6 (14.3 overs)",
+                targetScore: null,
+                groundStats: {
+                    avg1stInningsScore: 155,
+                    avg2ndInningsScore: 148,
+                    battingFirstWinPercent: 52,
+                    chasingWinPercent: 48
+                },
+                keyPlayers: {
+                    team1: ["Nicholas Pooran", "Shimron Hetmyer", "Akeal Hosein"],
+                    team2: ["Wanindu Hasaranga", "Dasun Shanaka", "Pathum Nissanka"]
+                },
+                recentForm: {
+                    team1: "L-W-L-W-L",
+                    team2: "W-L-W-W-L"
+                },
+                headToHead: {
+                    team1Wins: 12,
+                    team2Wins: 8,
+                    draws: 0
+                }
+            },
+            {
+                id: 5,
+                team1: "BAN",
+                team2: "AFG",
+                team1Full: "Bangladesh",
+                team2Full: "Afghanistan",
+                status: "UPCOMING",
+                format: "ODI",
+                venue: "Sher-e-Bangla National Stadium, Dhaka",
+                date: "2025-07-12",
+                time: "09:00",
+                weather: "Hot and humid, 34°C",
+                pitchReport: "Spin-friendly, batting first advisable",
+                tossWon: null,
+                tossDecision: null,
+                currentScore: null,
+                targetScore: null,
+                groundStats: {
+                    avg1stInningsScore: 265,
+                    avg2ndInningsScore: 245,
+                    battingFirstWinPercent: 68,
+                    chasingWinPercent: 32
+                },
+                keyPlayers: {
+                    team1: ["Shakib Al Hasan", "Tamim Iqbal", "Mustafizur Rahman"],
+                    team2: ["Rashid Khan", "Mohammad Nabi", "Rahmanullah Gurbaz"]
+                },
+                recentForm: {
+                    team1: "W-L-W-L-W",
+                    team2: "W-W-L-W-W"
+                },
+                headToHead: {
+                    team1Wins: 5,
+                    team2Wins: 3,
+                    draws: 0
+                }
+            },
+            {
+                id: 6,
+                team1: "IRE",
+                team2: "SCO",
+                team1Full: "Ireland",
+                team2Full: "Scotland",
+                status: "UPCOMING",
+                format: "T20I",
+                venue: "The Village, Dublin",
+                date: "2025-07-12",
+                time: "16:00",
+                weather: "Overcast, 15°C",
+                pitchReport: "Moderate pace, even contest",
+                tossWon: null,
+                tossDecision: null,
+                currentScore: null,
+                targetScore: null,
+                groundStats: {
+                    avg1stInningsScore: 140,
+                    avg2ndInningsScore: 135,
+                    battingFirstWinPercent: 55,
+                    chasingWinPercent: 45
+                },
+                keyPlayers: {
+                    team1: ["Paul Stirling", "Andy Balbirnie", "Mark Adair"],
+                    team2: ["Kyle Coetzer", "Richie Berrington", "Safyaan Sharif"]
+                },
+                recentForm: {
+                    team1: "W-L-L-W-W",
+                    team2: "L-W-W-L-L"
+                },
+                headToHead: {
+                    team1Wins: 8,
+                    team2Wins: 6,
+                    draws: 0
+                }
+            }
+        ];
+
+        // Function to render matches
+        function renderMatches() {
+            const container = document.getElementById('liveMatches');
+            
+            container.innerHTML = matchesData.map(match => {
+                const statusClass = `status-${match.status.toLowerCase()}`;
+                const matchTime = match.status === 'UPCOMING' ? 
+                    `${match.date} at ${match.time}` : 
+                    match.status === 'COMPLETED' ? 
+                    (match.result || 'Match completed') : 
+                    match.currentScore;
+
+                return `
+                    <div class="match-card">
+                        <div class="match-header">
+                            <div class="teams">
+                                <span class="team1">${match.team1}</span>
+                                <span class="vs">vs</span>
+                                <span class="team2">${match.team2}</span>
+                            </div>
+                            <div class="match-status ${statusClass}">${match.status}</div>
+                        </div>
+                        
+                        <div class="match-details">
+                            <p><strong>Format:</strong> ${match.format}</p>
+                            <p><strong>Venue:</strong> ${match.venue}</p>
+                            <p><strong>Weather:</strong> ${match.weather}</p>
+                            <p><strong>Pitch:</strong> ${match.pitchReport}</p>
+                            ${match.tossWon ? `<p><strong>Toss:</strong> ${match.tossWon} ${match.tossDecision}</p>` : ''}
+                            <p><strong>Score:</strong> ${matchTime}</p>
+                            <p><strong>Recent Form:</strong> ${match.team1} (${match.recentForm.team1}) vs ${match.team2} (${match.recentForm.team2})</p>
+                        </div>
+                        
+                        <a href="#" class="view-details-btn" onclick="showMatchDetails(${match.id})">
+                            View Detailed Stats
+                        </a>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Function to show match details (placeholder for now)
+        function showMatchDetails(matchId) {
+            const match = matchesData.find(m => m.id === matchId);
+            if (match) {
+                alert(`Detailed stats for ${match.team1Full} vs ${match.team2Full}\n\n` +
+                        `Key Players:\n${match.team1}: ${match.keyPlayers.team1.join(', ')}\n` +
+                        `${match.team2}: ${match.keyPlayers.team2.join(', ')}\n\n` +
+                        `Head to Head: ${match.headToHead.team1Wins}-${match.headToHead.team2Wins}\n` +
+                        `Avg 1st Innings: ${match.groundStats.avg1stInningsScore}\n` +
+                        `Batting First Win%: ${match.groundStats.battingFirstWinPercent}%`);
+            } 
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Simulate loading delay
+            setTimeout(() => {
+                renderMatches();
+            }, 1000);
+
+            // Add smooth scrolling for navigation links
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Auto-refresh live matches every 30 seconds
+            setInterval(() => {
+                const liveMatches = matchesData.filter(match => match.status === 'LIVE');
+                if (liveMatches.length > 0) {
+                    // Simulate score updates for live matches
+                    liveMatches.forEach(match => {
+                        if (match.currentScore && match.currentScore.includes('/')) {
+                            // Simple score update simulation
+                            const parts = match.currentScore.split(' ');
+                            if (parts[1] && parts[1].includes('/')) {
+                                const scoreParts = parts[1].split('/');
+                                const runs = parseInt(scoreParts[0]);
+                                const wickets = parseInt(scoreParts[1]);
+                                const oversPart = parts[2];
+                                
+                                // Randomly update runs (simple simulation)
+                                if (Math.random() > 0.5) {
+                                    const newRuns = runs + Math.floor(Math.random() * 6) + 1;
+                                    match.currentScore = `${parts[0]} ${newRuns}/${wickets} ${oversPart}`;
+                                }
+                            }
+                        }
+                    });
+                    renderMatches();
+                }
+            }, 30000);
+        });
+
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add click effects to stat cards
+            document.querySelectorAll('.stat-card').forEach(card => {
+                card.addEventListener('click', function() {
+                    this.style.transform = 'scale(1.05)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 200);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+* {
+    margin: 10px;
+    padding: 10px;
+}
+nav {
+    background-color: rgb(233, 168, 204);
+    height:60px;
+    border: 3px solid orange;
+}
+main {
+    background-color: black;
+}
+.cointainer {
+    background-color: green;
+    margin: 10px 20px;
+    padding: 10px 20px;
+    text-align: center;
+}
+.box1 {
+    background-color: palevioletred;
+    height: 20vh;
+    width: 20vw;
+    display: inline-block;
+    margin: 50px  50px 50px 50px;
+    border-radius: 10px;
+}
+.box2 {
+    background-color: blue;
+    height: 20vh;
+    width: 20vw;
+    display: inline-block;
+    margin: 50px 50px 50px 50px;
+    border-radius: 100px;
+}
+.text-box {
+    padding: 10px 10px 10px 10px;
+    border: 2px solid white;
+    margin: 20px 35vw;
+    font-size: normal;
+    border-radius: 16px;
+    color: yellow;
+    width: 26%;
+}
+.orange-box {
+    background-color: orange;
+    height: 32px;
+    width: 32px;
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    border-radius: 50px;
+}
+footer {
+    height: 100px;
+    background-color: bisque;
+    margin: 0px;
+    padding: 4px;
+}
+

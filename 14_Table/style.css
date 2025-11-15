@@ -1,0 +1,17 @@
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+tr, td {
+    border: 1px solid black;
+    padding: 6px;
+}
+th {
+    border: 1px solid black;
+    background-color: rgb(229, 230, 232);
+    padding: 7px;
+    text-align: left;
+}
+td:hover {
+    background-color: rgb(231, 229, 229);
+}

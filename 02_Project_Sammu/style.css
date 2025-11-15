@@ -1,0 +1,262 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 10px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+    font-family: 'Arial Black', Arial, sans-serif;
+    overflow-x: hidden;
+}
+
+.name-container {
+    text-align: center;
+    position: relative;
+    width: 100%;
+    max-width: 100vw;
+    padding: 20px;
+}
+
+.name {
+    font-size: clamp(2.5rem, 12vw, 12rem);
+    font-weight: 900;
+    letter-spacing: clamp(0.05em, 0.1em, 0.15em);
+    background: linear-gradient(45deg, #994444, #2e7b73, #2c6b85, #5d8569, #c7b59a);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite, glow 2s ease-in-out infinite alternate;
+    text-shadow: 0 0 8px rgba(153, 68, 68, 0.2);
+    position: relative;
+    z-index: 2;
+    line-height: 1;
+}
+
+.name::before {
+    content: 'SAMMU';
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background: linear-gradient(45deg, #994444, #2e7b73, #2c6b85, #5d8569, #c7b59a);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: blur(clamp(5px, 1vw, 10px));
+    opacity: 0.3;
+    animation: gradientShift 3s ease-in-out infinite;
+}
+
+.shadow {
+    position: absolute;
+    top: clamp(4px, 0.8vw, 8px);
+    left: clamp(4px, 0.8vw, 8px);
+    font-size: clamp(2.5rem, 12vw, 12rem);
+    font-weight: 900;
+    letter-spacing: clamp(0.05em, 0.1em, 0.15em);
+    color: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    line-height: 1;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes glow {
+    0% { filter: drop-shadow(0 0 5px rgba(153, 68, 68, 0.2)); }
+    100% { filter: drop-shadow(0 0 12px rgba(46, 123, 115, 0.25)); }
+}
+
+.sparkles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    top: 0;
+    left: 0;
+}
+
+.sparkle {
+    position: absolute;
+    width: clamp(2px, 0.5vw, 4px);
+    height: clamp(2px, 0.5vw, 4px);
+    background: white;
+    border-radius: 50%;
+    animation: sparkle 2s infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+.sparkle.s1 { top: 20%; left: 15%; animation-delay: 0s; }
+.sparkle.s2 { top: 30%; right: 20%; animation-delay: 0.5s; }
+.sparkle.s3 { bottom: 25%; left: 25%; animation-delay: 1s; }
+.sparkle.s4 { bottom: 35%; right: 15%; animation-delay: 1.5s; }
+.sparkle.s5 { top: 15%; left: 50%; animation-delay: 0.3s; }
+.sparkle.s6 { bottom: 20%; right: 40%; animation-delay: 0.8s; }
+
+.stars {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    color: white;
+    font-size: clamp(12px, 2.5vw, 20px);
+    animation: twinkle 1.5s infinite, float 3s ease-in-out infinite;
+}
+
+.star.large {
+    font-size: clamp(18px, 3.5vw, 30px);
+    animation: blindingFlash 2s infinite, float 4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+@keyframes blindingFlash {
+    0%, 90% { opacity: 0.4; transform: scale(1); text-shadow: 0 0 10px white; }
+    95% { opacity: 1; transform: scale(1.5); text-shadow: 0 0 30px white, 0 0 50px white; }
+    100% { opacity: 0.4; transform: scale(1); text-shadow: 0 0 10px white; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.star.s1 { top: 8%; left: 15%; animation-delay: 0s; }
+.star.s2 { top: 22%; right: 12%; animation-delay: 0.5s; }
+.star.s3 { bottom: 32%; left: 12%; animation-delay: 1s; }
+.star.s4 { bottom: 12%; right: 28%; animation-delay: 1.5s; }
+.star.s5 { top: 38%; left: 8%; animation-delay: 0.3s; }
+.star.s6 { top: 12%; right: 42%; animation-delay: 1.2s; }
+.star.s7 { bottom: 42%; left: 45%; animation-delay: 0.7s; }
+.star.s8 { top: 68%; left: 18%; animation-delay: 1.8s; }
+.star.s9 { top: 6%; left: 65%; animation-delay: 2s; }
+.star.s10 { bottom: 12%; right: 65%; animation-delay: 0.9s; }
+.star.s11 { top: 78%; right: 35%; animation-delay: 1.3s; }
+
+
+.love-symbols {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    font-size: clamp(20px, 4vw, 35px);
+    animation: heartbeat 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 105, 180, 0.9));
+    z-index: 3;
+    opacity: 0.9;
+}
+
+.heart.floating {
+    animation: heartbeat 2s ease-in-out infinite, float 3s ease-in-out infinite;
+}
+
+.heart.pulse {
+    animation: heartPulse 1.5s ease-in-out infinite;
+}
+
+.heart1 { top: 50%; right: 5%; animation-delay: 0s; }
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.3); opacity: 1; }
+}
+
+@keyframes heartPulse {
+    0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.6)); }
+    50% { transform: scale(1.4); filter: drop-shadow(0 0 25px rgba(255, 105, 180, 1)); }
+}
+
+/* Responsive Media Queries */
+@media (max-width: 480px) {
+    body {
+        padding: 5px;
+    }
+    .name-container {
+        padding: 10px;
+    }
+    .name,
+    .shadow {
+        font-size: clamp(2rem, 15vw, 8rem);
+    }
+    .shadow {
+        top: 3px;
+        left: 3px;
+    }
+    .star {
+        font-size: clamp(10px, 3vw, 16px);
+    }
+    .star.large {
+        font-size: clamp(16px, 4vw, 24px);
+    }
+    .heart {
+        font-size: clamp(16px, 5vw, 28px);
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .name,
+    .shadow {
+        font-size: clamp(3rem, 14vw, 10rem);
+    }
+}
+
+@media (min-width: 1920px) {
+    .name,
+    .shadow {
+        font-size: 12rem;
+    }
+    .star {
+        font-size: 20px;
+    }
+    .star.large {
+        font-size: 30px;
+    }
+    .heart {
+        font-size: 35px;
+    }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+    .name,
+    .shadow {
+        font-size: clamp(2rem, 10vh, 6rem);
+    }
+    body {
+        padding: 5px;
+    }
+}
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .name::before {
+        filter: blur(8px);
+    }
+}
